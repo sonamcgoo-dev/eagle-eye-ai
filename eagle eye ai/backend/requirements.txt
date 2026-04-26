@@ -1,0 +1,32 @@
+# AI Eagle Eye - Simple Requirements
+
+# GUI (Required)
+customtkinter>=5.2.1
+CTkMessagebox>=2.5
+Pillow>=10.2.0
+
+# Video (Required)
+opencv-python-headless>=4.9.0.80
+numpy>=1.26.3
+
+# AI - Choose ONE (Ollama recommended)
+ollama>=0.1.7
+# OR: huggingface_hub>=0.20.3
+
+# Email (Required for alerts)
+# Built-in smtplib, no extra packages
+
+# SMS (Optional - Twilio)
+twilio>=8.11.1
+
+# Database (Required)
+aiosqlite>=0.19.0
+sqlalchemy>=2.0.25
+
+# Settings (Required)
+python-dotenv>=1.0.0
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+
+# Logging (Required)
+loguru>=0.7.2

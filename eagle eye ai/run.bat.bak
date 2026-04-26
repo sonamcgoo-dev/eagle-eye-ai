@@ -1,0 +1,28 @@
+@echo off
+echo ========================================
+echo   AI DVR - Desktop Application
+echo ========================================
+echo.
+
+:: Check Python
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] Python not found!
+    echo Install Python 3.11+ from python.org
+    pause
+    exit /b 1
+)
+
+echo [INFO] Starting AI DVR Desktop App...
+echo.
+
+:: Activate venv and run
+cd backend
+if exist venv\Scripts\activate.bat (
+    call venv\Scripts\activate.bat
+    python -m app.desktop_app
+) else (
+    echo [ERROR] Virtual environment not found!
+    echo Run: python -m venv venv ^&^& pip install -r requirements.txt
+    pause
+)

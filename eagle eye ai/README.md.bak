@@ -1,0 +1,165 @@
+# AI DVR - Desktop Application
+
+**Simple, focused license plate + face recognition DVR for Windows**
+
+## Features
+
+✅ **License Plate Recognition** - Auto-detect and track vehicles
+✅ **Face Recognition** - Identify known persons
+✅ **Repeat Match Tracking** - Alerts when same plate/face returns
+✅ **Email Alerts** - Send snapshot + timestamp on detection
+✅ **SMS Escalation** - Text message if threat persists
+✅ **Circular Recording** - Auto-overwrite old footage
+✅ **Local Desktop App** - No browser needed, native Windows UI
+✅ **Simple & Compliant** - Just what you need, nothing you don't
+
+## What's NOT Included
+
+❌ No web UI
+❌ No mobile apps
+❌ No cloud storage
+❌ No complex features
+❌ No unnecessary analytics
+
+## Quick Start
+
+### 1. Install Dependencies
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Configure Settings
+
+Create `backend\.env`:
+
+```env
+# Email (Gmail example)
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+EMAIL_FROM=your-email@gmail.com
+EMAIL_TO=alerts@your-email.com
+ENABLE_EMAIL_ALERTS=true
+
+# SMS Escalation (Twilio)
+TWILIO_ACCOUNT_SID=ACxxxx
+TWILIO_AUTH_TOKEN=your-token
+TWILIO_PHONE=+1234567890
+ESCALATION_PHONE=+0987654321
+ENABLE_SMS_ESCALATION=true
+ESCALATION_THRESHOLD_MINUTES=30
+
+# Storage
+STORAGE_PATH=./storage
+MAX_STORAGE_GB=50
+VIDEO_RETENTION_DAYS=7
+ENABLE_CIRCULAR_RECORDING=true
+
+# Detection
+ENABLE_LICENSE_PLATE=true
+LICENSE_PLATE_CONFIDENCE=0.7
+REPEAT_MATCH_WINDOW=60
+```
+
+### 3. Run the Application
+
+```bash
+# From backend directory with venv activated
+python -m app.desktop_app
+```
+
+Or double-click `run.bat`
+
+## Using the App
+
+### Adding a Camera
+
+1. Go to **Settings**
+2. Click **+ Add Camera**
+3. Enter:
+   - Name: "Front Door" or "Driveway"
+   - Source: `0` for webcam, or RTSP URL for IP camera
+   - Type: Webcam or IP Camera
+4. Enable detection options
+5. Click **Save Settings**
+
+### Configuring Email Alerts
+
+1. Go to **Settings > Email Alerts**
+2. Enable Email Alerts
+3. Enter SMTP settings (Gmail example):
+   - SMTP Server: `smtp.gmail.com`
+   - Port: `587`
+   - Username: Your Gmail address
+   - Password: Gmail App Password (not regular password)
+4. Enter recipient email
+5. Click **Test Email**
+
+### Setting Up SMS Escalation
+
+1. Get Twilio account at https://twilio.com
+2. Go to **Settings > SMS Escalation**
+3. Enable SMS Escalation
+4. Enter:
+   - Account SID
+   - Auth Token
+   - Twilio phone number
+   - Your phone number for escalation
+   - Minutes before escalation (e.g., 30)
+
+### How Alerts Work
+
+1. **First Detection** → Email sent with snapshot and timestamp
+2. **Repeat Detection** (within 60 min) → Email notes it's a repeat
+3. **Persistent Threat** (30+ min) → SMS escalation sent
+
+## Storage Management
+
+- **Circular Recording**: Automatically overwrites oldest footage when disk is full
+- **Retention**: Deletes recordings older than 7 days
+- **Max Storage**: Stops recording when limit reached (configurable)
+
+## Compliance Notes
+
+This application:
+- Records locally only (no cloud)
+- Auto-deletes after retention period
+- Shows recording notice on startup
+- Can export recordings via email for evidence
+
+## Troubleshooting
+
+### Email Not Sending
+
+- Gmail requires App Password, not regular password
+- Enable "Less secure app access" or use App Password
+- Check SMTP server and port
+
+### License Plate Not Detecting
+
+- Ensure camera angle shows plates clearly
+- Adjust camera to capture lower portion of frame
+- Increase confidence threshold if false positives
+
+### SMS Not Sending
+
+- Verify Twilio credentials
+- Check Twilio account has credit
+- Ensure phone numbers are in E.164 format (+1234567890)
+
+## System Requirements
+
+- Windows 10/11
+- 8 GB RAM minimum (16 GB recommended)
+- CPU with integrated graphics (dedicated GPU optional)
+- 50 GB free storage for recordings
+- Internet connection for email/SMS alerts
+
+---
+
+**Built with:** Python, CustomTkinter, OpenCV, EasyOCR, Face Recognition
